@@ -111,6 +111,8 @@ jobs:
       - name: Lint (ruff)                # 규칙 · 예외는 backend/pyproject.toml [tool.ruff]
         run: ruff check . --output-format github
       - name: Test with coverage         # 측정 범위는 [tool.coverage.run] (postgres.py 제외)
+        env:
+          SQLITE_DB_LOCATION: ${{ runner.temp }}/todos/todo.db   # 러너(일반 사용자)는 /etc/todos 에 쓸 수 없음
         run: |
           set -o pipefail
           python -m pytest --cov --cov-report=term-missing --cov-report=xml \
